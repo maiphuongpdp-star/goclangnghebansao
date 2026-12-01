@@ -639,8 +639,6 @@ client = genai.Client(api_key=api_key) if api_key else None
 
 CANDIDATE_MODELS = [
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-1.5-flash",
 ]
 
 MAX_RECENT_MESSAGES = 16
