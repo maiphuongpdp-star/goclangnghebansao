@@ -18,7 +18,7 @@ st.set_page_config(
 
 
 # ==========================================
-# GIAO DIỆN NỀN VÀ KHUNG HIỂN THỊ CHỮ ĐẬM - NÚT PASTEL
+# GIAO DIỆN NỀN VÀ KHÓA CỨNG BẢNG MÀU SÁNG (CHỐNG LỖI DARK MODE)
 # ==========================================
 def set_styling():
   bg_file = (
@@ -47,30 +47,62 @@ def set_styling():
   st.markdown(
       """
     <style>
+    /* Khung chứa nội dung chính */
     .main .block-container {
-        background: rgba(255, 255, 255, 0.96) !important;
-        padding: 2.2rem !important;
-        border-radius: 22px !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        padding: 1.8rem !important;
+        border-radius: 20px !important;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
-        margin-top: 1.5rem !important;
+        margin-top: 1rem !important;
         margin-bottom: 2rem !important;
     }
     
-    /* Chữ toàn bộ trang đậm nét, tương phản rõ */
+    /* Chữ toàn bộ trang đậm nét, màu tối rõ ràng */
     h1, h2, h3, h4, h5, p, span, label, .stMarkdown, div {
         color: #111827 !important;
         font-weight: 700 !important;
     }
 
-    /* Đảm bảo ô input trên điện thoại luôn có nền sáng, chữ tương phản cao */
-    .stTextInput > div > div > input, 
-    .stTextArea > div > div > textarea,
-    .stSelectbox > div > div {
+    /* KHÓA CỨNG Ô NHẬP LIỆU: Luôn nền trắng, chữ đen, viền rõ */
+    .stTextInput input, 
+    .stTextArea textarea {
         background-color: #ffffff !important;
         color: #111827 !important;
-        border: 1.5px solid #d1d5db !important;
+        border: 2px solid #cbd5e1 !important;
         border-radius: 12px !important;
         font-weight: 600 !important;
+        font-size: 1rem !important;
+    }
+
+    /* KHÓA CỨNG Ô SELECTBOX (KHỐI LỚP & VẤN ĐỀ LIÊN QUAN) */
+    div[data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        border: 2px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+    }
+    div[data-baseweb="select"] * {
+        color: #111827 !important;
+        font-weight: 700 !important;
+    }
+
+    /* KHÓA CỨNG MENU THẢ XUỐNG KHI BẤM CHỌN (KHẮC PHỤC TRIỆT ĐỂ NỀN ĐEN TRÊN DI ĐỘNG) */
+    ul[data-baseweb="menu"] {
+        background-color: #ffffff !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    }
+    li[data-baseweb="menu-item"] {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        font-weight: 700 !important;
+        padding: 12px 16px !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+    li[data-baseweb="menu-item"]:hover {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
     }
     
     blockquote {
@@ -123,59 +155,61 @@ def set_styling():
         padding: 12px 18px !important;
     }
 
-    /* CÁC NÚT TÌNH HUỐNG PASTEL */
-    .emotion-col-1 .stButton > button {
-        background: #dbeafe !important;
+    /* CÁC NÚT TÌNH HUỐNG PASTEL - ÉP MÀU NỀN VÀ MÀU CHỮ CỐ ĐỊNH */
+    .emotion-col-1 button {
+        background-color: #dbeafe !important;
         color: #1e40af !important;
         border: 2px solid #93c5fd !important;
         font-weight: 800 !important;
         border-radius: 14px !important;
         box-shadow: 0 3px 8px rgba(30, 64, 175, 0.12) !important;
     }
+    .emotion-col-1 button * { color: #1e40af !important; }
 
-    .emotion-col-2 .stButton > button {
-        background: #ffedd5 !important;
+    .emotion-col-2 button {
+        background-color: #ffedd5 !important;
         color: #9a3412 !important;
         border: 2px solid #fdba74 !important;
         font-weight: 800 !important;
         border-radius: 14px !important;
         box-shadow: 0 3px 8px rgba(154, 52, 18, 0.12) !important;
     }
+    .emotion-col-2 button * { color: #9a3412 !important; }
 
-    .emotion-col-3 .stButton > button {
-        background: #f3e8ff !important;
+    .emotion-col-3 button {
+        background-color: #f3e8ff !important;
         color: #6b21a8 !important;
         border: 2px solid #d8b4fe !important;
         font-weight: 800 !important;
         border-radius: 14px !important;
         box-shadow: 0 3px 8px rgba(107, 33, 168, 0.12) !important;
     }
+    .emotion-col-3 button * { color: #6b21a8 !important; }
 
-    .emotion-col-4 .stButton > button {
-        background: #dcfce7 !important;
+    .emotion-col-4 button {
+        background-color: #dcfce7 !important;
         color: #166534 !important;
         border: 2px solid #86efac !important;
         font-weight: 800 !important;
         border-radius: 14px !important;
         box-shadow: 0 3px 8px rgba(22, 101, 52, 0.12) !important;
     }
-
-    .stButton > button:hover {
-        transform: translateY(-2px) !important;
-        filter: brightness(0.96) !important;
-    }
+    .emotion-col-4 button * { color: #166534 !important; }
 
     /* NÚT GỬI CHÍNH */
     .stButton > button[kind="primary"] {
         background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
         color: #ffffff !important;
         font-size: 1.15rem !important;
-        padding: 0.75rem 2rem !important;
+        padding: 0.8rem 2rem !important;
         border-radius: 14px !important;
         border: none !important;
-        box-shadow: 0 6px 18px rgba(5, 150, 105, 0.4) !important;
+        box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35) !important;
         font-weight: 800 !important;
-        margin-top: 10px !important;
+        margin-top: 8px !important;
+    }
+    .stButton > button[kind="primary"] * {
+        color: #ffffff !important;
     }
     </style>
     """,
