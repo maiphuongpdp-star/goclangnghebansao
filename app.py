@@ -61,6 +61,17 @@ def set_styling():
         color: #111827 !important;
         font-weight: 700 !important;
     }
+
+    /* Đảm bảo ô input trên điện thoại luôn có nền sáng, chữ tương phản cao */
+    .stTextInput > div > div > input, 
+    .stTextArea > div > div > textarea,
+    .stSelectbox > div > div {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        border: 1.5px solid #d1d5db !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+    }
     
     blockquote {
         background-color: #f0fff4 !important;
@@ -113,7 +124,7 @@ def set_styling():
     }
 
     /* CÁC NÚT TÌNH HUỐNG PASTEL */
-    div[data-testid="column"]:nth-of-type(1) .stButton > button {
+    .emotion-col-1 .stButton > button {
         background: #dbeafe !important;
         color: #1e40af !important;
         border: 2px solid #93c5fd !important;
@@ -122,7 +133,7 @@ def set_styling():
         box-shadow: 0 3px 8px rgba(30, 64, 175, 0.12) !important;
     }
 
-    div[data-testid="column"]:nth-of-type(2) .stButton > button {
+    .emotion-col-2 .stButton > button {
         background: #ffedd5 !important;
         color: #9a3412 !important;
         border: 2px solid #fdba74 !important;
@@ -131,7 +142,7 @@ def set_styling():
         box-shadow: 0 3px 8px rgba(154, 52, 18, 0.12) !important;
     }
 
-    div[data-testid="column"]:nth-of-type(3) .stButton > button {
+    .emotion-col-3 .stButton > button {
         background: #f3e8ff !important;
         color: #6b21a8 !important;
         border: 2px solid #d8b4fe !important;
@@ -140,7 +151,7 @@ def set_styling():
         box-shadow: 0 3px 8px rgba(107, 33, 168, 0.12) !important;
     }
 
-    div[data-testid="column"]:nth-of-type(4) .stButton > button {
+    .emotion-col-4 .stButton > button {
         background: #dcfce7 !important;
         color: #166534 !important;
         border: 2px solid #86efac !important;
@@ -164,6 +175,7 @@ def set_styling():
         border: none !important;
         box-shadow: 0 6px 18px rgba(5, 150, 105, 0.4) !important;
         font-weight: 800 !important;
+        margin-top: 10px !important;
     }
     </style>
     """,
@@ -498,6 +510,7 @@ st.markdown("### 🌸 Hôm nay lòng em thấy thế nào? *(Bấm chọn nhanh 
 col_e1, col_e2, col_e3, col_e4 = st.columns(4)
 
 with col_e1:
+  st.markdown('<div class="emotion-col-1">', unsafe_allow_html=True)
   if st.button(
       "🌧️ Buồn & Bị cô lập\n\n(Bị nói xấu, tẩy chay)", use_container_width=True
   ):
@@ -505,7 +518,10 @@ with col_e1:
         "Con đang rất buồn và tủi thân vì bị bạn bè cô lập, nói xấu sau lưng và"
         " không cho con chơi cùng trong lớp..."
     )
+  st.markdown("</div>", unsafe_allow_html=True)
+
 with col_e2:
+  st.markdown('<div class="emotion-col-2">', unsafe_allow_html=True)
   if st.button(
       "⚡ Ẩu đả / Đe dọa đánh nhau\n\n(Giỡn quá trớn, chặn cổng)",
       use_container_width=True,
@@ -514,7 +530,10 @@ with col_e2:
         "Con và bạn đùa giỡn rồi mất kiểm soát sắp đánh nhau tại chỗ; hoặc con"
         " bị đe dọa chặn đường ở cổng trường lúc tan học..."
     )
+  st.markdown("</div>", unsafe_allow_html=True)
+
 with col_e3:
+  st.markdown('<div class="emotion-col-3">', unsafe_allow_html=True)
   if st.button(
       "🌐 Khiêu khích trên MXH\n\n(Bị bêu xấu trên Story/TikTok)",
       use_container_width=True,
@@ -523,7 +542,10 @@ with col_e3:
         "Con cảm thấy kiệt sức vì bị lập nhóm chat bôi nhọ, khiêu khích hẹn ra"
         " cổng trường đánh nhau, đăng ảnh dìm lên TikTok/Facebook..."
     )
+  st.markdown("</div>", unsafe_allow_html=True)
+
 with col_e4:
+  st.markdown('<div class="emotion-col-4">', unsafe_allow_html=True)
   if st.button(
       "🌊 Áp lực gia đình & Điểm số\n\n(Lo sợ bị cha mẹ phạt)",
       use_container_width=True,
@@ -532,27 +554,15 @@ with col_e4:
         "Con đang rất lo sợ và áp lực vì điểm thi kém, sợ cha mẹ sẽ mắng chửi"
         " hoặc đánh đòn..."
     )
+  st.markdown("</div>", unsafe_allow_html=True)
 
-# Khung nhập tâm sự & Chọn khối lớp
-default_text = st.session_state.get("selected_emotion_prompt", "")
-col_txt1, col_txt2, col_txt3 = st.columns([3, 1, 1])
-
-with col_txt1:
-  user_question = st.text_area(
-      "Kể chi tiết hơn cho Cô Tư Phùng nghe nhé:",
-      value=default_text,
-      placeholder=(
-          "Ví dụ: Bạn trong lớp hẹn tan học ra cổng trường 'tính sổ'; hoặc hai"
-          " bạn trong lớp đang lao vào đánh nhau..."
-      ),
-      height=120,
-      key="user_msg_input",
-  )
-with col_txt2:
+# ĐƯA 2 Ô CHỌN (KHỐI LỚP & VẤN ĐỀ) LÊN TRÊN
+col_sel1, col_sel2 = st.columns(2)
+with col_sel1:
   selected_grade = st.selectbox(
       "Em đang học khối:", ["Khối 6", "Khối 7", "Khối 8", "Khối 9"]
   )
-with col_txt3:
+with col_sel2:
   selected_topic = st.selectbox(
       "Vấn đề liên quan:",
       [
@@ -565,7 +575,29 @@ with col_txt3:
       ],
   )
 
-# Gọi API Gemini
+# Ô NHẬP NỘI DUNG TÂM SỰ NẰM LIỀN KỀ
+default_text = st.session_state.get("selected_emotion_prompt", "")
+user_question = st.text_area(
+    "Kể chi tiết hơn cho Cô Tư Phùng nghe nhé:",
+    value=default_text,
+    placeholder=(
+        "Ví dụ: Bạn trong lớp hẹn tan học ra cổng trường 'tính sổ'; hoặc hai"
+        " bạn trong lớp đang lao vào đánh nhau..."
+    ),
+    height=120,
+    key="user_msg_input",
+)
+
+# NÚT GỬI CHÍNH NẰM NGAY DƯỚI Ô NHẬP TÂM SỰ
+send_btn = st.button(
+    "💌 Gửi gắm tâm sự cùng Cô Tư Phùng",
+    type="primary",
+    use_container_width=True,
+)
+
+# ==========================================
+# CẤU HÌNH API VÀ XỬ LÝ HỘI THOẠI
+# ==========================================
 api_key = os.environ.get("GEMINI_API_KEY") or st.secrets.get(
     "GEMINI_API_KEY", ""
 )
@@ -673,8 +705,8 @@ def start_new_story():
   st.session_state["fu_counter"] = st.session_state.get("fu_counter", 0) + 1
 
 
-# Nút gửi tâm sự chính
-if st.button("💌 Gửi gắm tâm sự cùng Cô Tư Phùng", type="primary"):
+# Xử lý sự kiện khi bấm nút gửi
+if send_btn:
   if not user_question.strip():
     st.warning("Con hãy chia sẻ một chút điều đang làm con bận lòng nhé.")
   elif not client:
