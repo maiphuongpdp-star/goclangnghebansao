@@ -638,7 +638,8 @@ api_key = os.environ.get("GEMINI_API_KEY") or st.secrets.get(
 client = genai.Client(api_key=api_key) if api_key else None
 
 CANDIDATE_MODELS = [
-    "gemini-2.5-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
 ]
 
 MAX_RECENT_MESSAGES = 16
